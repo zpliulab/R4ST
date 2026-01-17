@@ -11,11 +11,11 @@ os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'
 
 
 def process_data(root_path, device, x_dim, y_dim, train_genes, train_num, len_st):
-    # 加载原始数据
+    # load original data
     edge_index = torch.tensor(np.load(f"{root_path}/coo.npy"), dtype=torch.long).to(device)
     gene = np.load(f"{root_path}/gene_expression.npy")
     
-    # 创建掩码矩阵
+    # Create mask matrix
     train_mask = torch.ones((x_dim, y_dim), dtype=torch.float32)
     train_mask[:train_num, train_genes:] = 0  
     

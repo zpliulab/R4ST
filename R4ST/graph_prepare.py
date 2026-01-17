@@ -107,6 +107,6 @@ def run_graph_prepare(npy_path, spatial_loc_path, sc_path,
     edge_index = np.vstack((row_indices, col_indices))
     
     # 6. Save result
-    save_path = 'process/coo.npy'
+    save_path = 'processed/coo.npy'
     np.save(save_path, edge_index)
     print(f"SUCCESS: Edge index saved to {save_path} with {edge_index.shape[1]} edges.")

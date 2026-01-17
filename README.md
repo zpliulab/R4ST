@@ -32,4 +32,4 @@ conda activate R4ST
 ```
 ### 📖 Tutorials
 All tutorials were run on GPU.
-[Missing genes imputation for MERFISH_MOP dataset](./demo/impute_osmFISH.ipynb).
+[Missing genes imputation for MERFISH_MOP dataset](./demo/impute_MERFISH_MOP.ipynb).

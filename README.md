@@ -21,13 +21,15 @@
 ### Setup
 ```bash
 # Clone the repository
-git clone [https://github.com/jswx17988/R4ST.git](https://github.com/jswx17988/R4ST.git)
+git clone https://github.com/jswx17988/R4ST.git
 cd R4ST
 
-# Install dependencies (if you have a requirements file)
-# pip install -r requirements.txt
+# Create the environment (this may take a few minutes)
+conda env create -f environment.yml
+
+# Activate the environment
+conda activate R4ST
 ```
 ### 📖 Tutorials
-The following are detailed tutorials. All tutotials were ran on gpu.
-
+All tutorials were run on GPU.
 [Missing genes imputation for MERFISH_MOP dataset](./demo/impute_osmFISH.ipynb).

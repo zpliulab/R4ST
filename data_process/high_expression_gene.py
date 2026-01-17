@@ -35,19 +35,8 @@ def get_high_expression_gene(sc_data, common_gene, filter_gene=True):
     print(scRNA_adata.var['highly_variable'])
     # 提取高可变基因的信息
     highly_variable_genes = scRNA_adata.var['highly_variable']
-    # # 将高可变基因保存到 CSV 文件中
-    # highly_variable_genes.to_csv('MOP_highly_variable_genes.csv', index=True)
     print(f"高可变基因已提取")
-
-    # # # 仅保存高可变基因
-    # high = pd.read_csv('MOP_highly_variable_genes.csv', index_col=0)
-    # # print(high)
-    # true_indices = highly_variable_genes[highly_variable_genes['highly_variable'] == True].index.tolist()
     highly_variable_genes = scRNA_adata.var_names[highly_variable_genes]
-    # print(true_indices)
-    # print(len(true_indices))
-    # sc_ex = pd.read_csv('E:\dataprocess\da\MOP_24934_gene.csv', index_col=0)
-    # print(sc_ex)
     high_gene = rest_gene[highly_variable_genes]
     high_gene.to_csv('high_gene.csv', index=True)
     print(high_gene)

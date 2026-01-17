@@ -24,12 +24,10 @@ def combat_all_data(sc_data, st_data):
     combined_df = combined_df.apply(pd.to_numeric, errors='coerce')
     g = combined_df.values
     nan_columns = np.any(np.isnan(g), axis=0)
-    # 找出这些列的索引
     nan_columns_indices = np.where(nan_columns)[0]
     print(f"NaN 值所在的列的索引为：{nan_columns_indices}")
     print(len(nan_columns_indices))
     combined_df.fillna(0, inplace=True)
-    np.save('gene_original.npy', combined_df.values)
 
     allseq_adata = ad.AnnData(X=combined_df, dtype='float64')
     print(allseq_adata)
@@ -38,8 +36,7 @@ def combat_all_data(sc_data, st_data):
     # print(RNAseq_adata.X)
     expression_data = allseq_adata.X
     print(expression_data)
-    # 保存为 .npy 文件
-    # np.save('../Dataset42/data/gene_expression.npy', expression_data)
+    np.save('../Dataset42/data/gene_expression.npy', expression_data)
 
 
 if __name__ == '__main__':

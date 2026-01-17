@@ -1,22 +1,13 @@
-![image](https://github.com/jswx17988/R4ST/blob/main/Figure_1.png)
-# R4ST: Reference-based Dual-Channel Graph Learning for Spatial Transcriptomics Data Completion
+# R4ST: A Reference-guided Graph-generative Model for Robust Reconstruction of Spatial Transcriptomic Profiles
 
-[![Bioinformatics](https://img.shields.io/badge/Journal-Bioinformatics-blue.svg)](https://academic.oup.com/bioinformatics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-green.svg)](https://www.python.org/)
 
 **R4ST** is an end-to-end deep learning framework designed to recover missing gene expression in Spatial Transcriptomics (ST) data. By leveraging scRNA-seq as a reference and employing dual-channel graph modeling (Inductive and Transductive), R4ST captures both local and global spatial topologies to reconstruct high-fidelity expression profiles.
 
----
-
-## 💡 Motivation
-The trade-off between spatial granularity and transcriptome coverage in current ST technologies results in sparse and incomplete expression profiles. R4ST addresses this by utilizing the rich spatial topology inherent in ST data, which remains underutilized by existing imputation methods.
-
-## 🌟 Key Features
-* **Dual-Channel Learning**: Combines inductive and transductive graph modeling to capture complementary spatial information.
-* **Reference-Informed**: Effectively integrates scRNA-seq data to guide the reconstruction of biological signals.
-* **Platform Agnostic**: Proven performance across various ST platforms (e.g., 10x Visium, Slide-seq, Stereo-seq).
-* **Scalable**: Efficiently handles large-scale spatial datasets with optimized graph construction.
+<p align="center">
+  <img src="https://github.com/jswx17988/R4ST/blob/main/Figure_1.png?raw=true" alt="R4ST Architecture" width="800">
+</p>
 
 ---
 
@@ -30,8 +21,13 @@ The trade-off between spatial granularity and transcriptome coverage in current 
 ### Setup
 ```bash
 # Clone the repository
-git clone [https://github.com/your-username/R4ST.git](https://github.com/your-username/R4ST.git)
+git clone [https://github.com/jswx17988/R4ST.git](https://github.com/jswx17988/R4ST.git)
 cd R4ST
 
-# Install dependencies
-pip install -r requirements.txt
+# Install dependencies (if you have a requirements file)
+# pip install -r requirements.txt
+```
+### 📖 Tutorials
+The following are detailed tutorials. All tutotials were ran on gpu.
+
+[Missing genes imputation for MERFISH_MOP dataset](./demo/impute_osmFISH.ipynb).

@@ -14,9 +14,9 @@ def data_prepare(sc_raw_path, st_raw_path, n_hvg=2000, filter_gene=False, filter
     Parameters:
     -----------
     sc_raw_path : str
-        File path to the raw single-cell RNA-seq count matrix (TSV format, Genes as rows).
+        File path to the raw single-cell RNA-seq count matrix (Genes as rows).
     st_raw_path : str
-        File path to the spatial transcriptomics data (TSV format, Genes as columns).
+        File path to the spatial transcriptomics data (Genes as columns).
     n_hvg : int, default=2000
         Number of Highly Variable Genes to select from the SC data (excluding common genes).
     filter_gene : bool, default=False

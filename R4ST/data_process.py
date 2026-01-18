@@ -6,7 +6,29 @@ import scanpy as sc
 def data_prepare(sc_raw_path, st_raw_path, n_hvg=2000, filter_gene=False, filter_cell=False):
     """
     R4ST gene expression preprocessing.
-    De-coupled normalization for ST and SC data based on their value ranges.
+    Preprocess Single-cell RNA-seq (SC) and Spatial Transcriptomics (ST) data for R4ST.
+    
+    This function aligns genes between SC and ST datasets, identifies Highly Variable 
+    Genes (HVGs) from the SC data, and performs normalization.
+
+    Parameters:
+    -----------
+    sc_raw_path : str
+        File path to the raw single-cell RNA-seq count matrix (TSV format, Genes as rows).
+    st_raw_path : str
+        File path to the spatial transcriptomics data (TSV format, Genes as columns).
+    n_hvg : int, default=2000
+        Number of Highly Variable Genes to select from the SC data (excluding common genes).
+    filter_gene : bool, default=False
+        Whether to filter out genes expressed in less than 1% of cells in SC data.
+    filter_cell : bool, default=False
+        Whether to filter out cells with total counts less than 7,000 in SC data.
+
+    Returns:
+        The function saves the following files to the 'processed/' directory:
+        1. 'sc_data.csv': The raw count matrix of selected genes (Common + HVG) for SC.
+        2. 'gene_expression.npy': A float32 numpy array containing the normalized, 
+           log-transformed, and merged expression matrix (ST followed by SC).
     """
     print("--- Stage 1: Aligning Common Genes ---")
     
@@ -19,7 +41,7 @@ def data_prepare(sc_raw_path, st_raw_path, n_hvg=2000, filter_gene=False, filter
     # Optional Cell Filtering
     if filter_cell:
         scRNA_adata = ad.AnnData(X=s)
-        sc.pp.filter_cells(scRNA_adata, min_counts=10000)
+        sc.pp.filter_cells(scRNA_adata, min_counts=7000)
         s = pd.DataFrame(scRNA_adata.X, index=scRNA_adata.obs_names, columns=scRNA_adata.var_names)
 
     # Load Spatial data 

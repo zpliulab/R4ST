@@ -31,6 +31,8 @@ def data_prepare(sc_raw_path, st_raw_path, n_hvg=2000, filter_gene=False, filter
            log-transformed, and merged expression matrix (ST followed by SC).
     """
     print("--- Stage 1: Aligning Common Genes ---")
+    if not os.path.exists('processed'):
+        os.makedirs('processed')
     
     # Load Single-cell data
     s = pd.read_csv(sc_raw_path, sep='\t', index_col=0).T

@@ -22,7 +22,7 @@ def data_prepare(sc_raw_path, st_raw_path, n_hvg=2000, filter_gene=False, filter
         sc.pp.filter_cells(scRNA_adata, min_counts=10000)
         s = pd.DataFrame(scRNA_adata.X, index=scRNA_adata.obs_names, columns=scRNA_adata.var_names)
 
-    # Load Spatial data (no index_col to match your 252 genes logic)
+    # Load Spatial data 
     sp = pd.read_csv(st_raw_path, sep='\t')
     
     common_columns = s.columns.intersection(sp.columns)
